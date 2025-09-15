@@ -1,0 +1,95 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.main{
+    width: 100%;
+    height: 100vh;
+    place-content: center; 
+    display: flex;  
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.gallery{
+    display: grid;
+    place-items: center;
+      --d: 10s;
+    width: auto;
+
+
+}
+
+.gallery > img {
+
+    width: 440px;
+    height: 440px;
+    grid-area:1/1;
+    object-fit: cover;
+    animation: slide var(--d) infinite, z-order var(--d) infinite steps(1);
+    border:2px solid rgb(0, 0, 0);
+    border-radius: 10px;
+}
+
+.gallery img:last-child {
+
+   animation-name:slide,z-order-last;
+
+}
+
+.gallery > img:nth-child(1) {
+  animation-delay: calc(0*var(--d));
+  --r: 16deg;
+}
+
+.gallery > img:nth-child(2) {
+  animation-delay: calc(-0.2*var(--d));
+  --r: -1deg;
+}
+
+.gallery > img:nth-child(3) {
+  animation-delay: calc(-0.4*var(--d));
+  --r: -19deg;
+}
+
+.gallery > img:nth-child(4) {
+  animation-delay: calc(-0.6*var(--d));
+  --r: 6deg;
+}
+
+.gallery > img:nth-child(5) {
+  animation-delay: calc(-0.8*var(--d));
+  --r: -8deg;
+}
+
+@keyframes z-order {
+  10%, 20% {
+    z-index: 1;
+  }
+  80% {
+    z-index: 2;
+  }
+}
+
+@keyframes z-order-last {
+  10%, 20% {
+    z-index: 1;
+  }
+  90% {
+    z-index: 2;
+  }
+}

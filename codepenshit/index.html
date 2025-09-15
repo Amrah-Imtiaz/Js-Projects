@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card with Menu Overlay</title>
+  <style>
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    .card1 {
+      width: 300px;
+      height: 400px;
+      background-image: url("https://i.pinimg.com/1200x/d7/d5/bb/d7d5bbe723d6a5c84882fc257ac06be2.jpg");
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Menu circle */
+    #menu {
+      width: 60px;
+      height: 60px;
+      background-color: rgb(254, 213, 51);
+      border-radius: 30px;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    /* Overlay */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none; /* hide clicks when invisible */
+    }
+
+    .overlay.show {
+      opacity: 1;
+      pointer-events: auto; /* allow clicks when visible */
+    }
+
+    .overlay button {
+      padding: 10px 20px;
+      border: none;
+      background: yellow;
+      color: black;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    /* Card bottom text */
+    .textcontent {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: white;
+    }
+
+    .textcontent h1 {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="card1">
+    <!-- Menu button -->
+    <div id="menu">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 12H20M4 8H20M4 16H12" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay">
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+      <button>Follow Me</button>
+    </div>
+
+    <!-- Card content -->
+    <div class="textcontent">
+      <h1>Jinx</h1>
+      <p>Front-end Developer</p>
+    </div>
+  </div>
+
+  <script>
+    const menu = document.getElementById('menu');
+    const overlay = document.querySelector('.overlay');
+
+    menu.addEventListener('click', () => {
+      overlay.classList.toggle('show');
+    });
+  </script>
+
+</body>
+</html>

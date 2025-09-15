@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Useless Website Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=TASA+Explorer:wght@400..800&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "TASA Explorer", sans-serif;
+
+    }
+
+    .main{
+        width: 100%;
+        height: 100vh;
+        justify-content: center;
+        place-items: center;
+        display: flex;
+        flex-direction: column;
+
+    }
+    
+    img{
+       
+        width: 5vw;
+
+    }
+    .buttondiv{
+
+        display: flex;
+        place-items: center;
+    
+  
+    }
+    button{
+        width: 160px;
+        height: 70px;
+        border-radius: 5px;
+        font-size: 30px;
+        margin-left: 20px;
+        margin-right: 20px;
+
+    }
+
+    button > a{
+        text-decoration: none;
+        color: white;
+    }
+
+    .takeme{
+        font-size: 120px;
+    }
+    .useless{
+        font-size: 120px;
+    }
+    .another{
+         font-size: 50px;
+    }
+
+</style>
+
+<body>
+    <div class="main">
+    <h1 class="takeme">TAKE ME</h1>
+    <h3 class="another">TO ANOTHER</h3>
+    <h1 class="useless">USELESS WEBSITE</h1>
+    <div class="buttondiv">
+        <span><img src="arrowleft.svg" alt="" style="transform: rotate(180deg);"></span>
+        <button style="background-color: rgb(212, 53, 164); color: white; border: 2px solid white; box-shadow: 3px 3px #21212182;"><a href="https://github.com/AmrahImtiaz" id="btn">PLEASE</a></button>
+        <span><img src="arrowleft.svg" alt=""></span>
+    </div>
+    </div>
+</body>
+<script>
+    const uselesswebs = [
+        'https://www.youtube.com/watch?v=NIAiTDb6fug',
+        'https://www.youtube.com/watch?v=FwLHFax6odI',
+        'https://www.youtube.com/watch?v=OUtiutkG5UE'
+    ];
+
+    const btnelement = document.getElementById('btn');
+
+    btnelement.addEventListener('click', (event) => {
+        event.preventDefault(); 
+        let a = Math.floor(Math.random() * uselesswebs.length); 
+        window.open(uselesswebs[a], "_blank");
+    });
+</script>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Hover</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+       <div class="videocontainer">
+  <video autoplay muted loop id="myVideo" class="blackmain">
+  <source src="https://www.pexels.com/download/video/856882/" type="video/mp4"></video>
+    </div>
+    <div id="overlay"></div>
+       <div class="interact"> 
+        <h1>Do you wanna explore more?</h1>
+        <button id="btn">Explore More</button>
+        </div>
+
+</body>
+    <script>
+
+  const overlay = document.getElementById('overlay');
+  const buttonsub = document.getElementById('btn');
+
+  document.addEventListener('mousemove', e => {
+    overlay.style.setProperty('--x', e.clientX + 'px');
+    overlay.style.setProperty('--y', e.clientY + 'px');
+  });
+
+  buttonsub.addEventListener('click',()=>{
+    overlay.style.opacity = "0";
+  })
+
+</script>
+</html>

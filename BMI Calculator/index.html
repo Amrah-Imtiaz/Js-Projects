@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple BMI Calculator</title>
+  <style>
+    :root {
+      --bg: #0f172a;        /* slate-900 */
+      --card: #111827;      /* gray-900 */
+      --muted: #94a3b8;     /* slate-400 */
+      --text: #e5e7eb;      /* gray-200 */
+      --accent: #38bdf8;    /* sky-400 */
+      --ok: #22c55e;        /* green-500 */
+      --warn: #f59e0b;      /* amber-500 */
+      --bad: #ef4444;       /* red-500 */
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+        Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji",
+        "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 80% -10%, #1f2937 0%, var(--bg) 45%),
+                  radial-gradient(900px 600px at -10% 110%, #1e293b 0%, var(--bg) 35%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 20px 22px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.2px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+
+    .content { padding: 20px 22px; display: grid; gap: 16px; }
+
+    .row { display: grid; gap: 8px; }
+    .row.grid-2 { grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    label { font-size: 0.95rem; color: var(--text); }
+
+    input, select, button {
+      width: 100%;
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #0b1220;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, transform 0.06s ease;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+    .btn-primary { background: linear-gradient(180deg, #1f8bd5, #0ea5e9); font-weight: 700; }
+    .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.14); }
+    button:active { transform: translateY(1px); }
+
+    .result { margin-top: 6px; padding: 14px; border: 1px dashed rgba(255,255,255,0.18); border-radius: 12px; background: rgba(255,255,255,0.03); }
+    .bmi { font-size: 2rem; font-weight: 800; letter-spacing: 0.3px; }
+    .category { font-weight: 700; }
+
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.14); }
+
+    .grid-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini { padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; }
+    .mini h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--muted); font-weight: 700; }
+    .mini p { margin: 0; font-size: 0.95rem; }
+
+    .note { color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+
+    @media (max-width: 520px) {
+      .grid-cards { grid-template-columns: 1fr; }
+      .actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <header class="header">
+      <div class="title" id="title">BMI Calculator</div>
+      <div class="subtitle">Body Mass Index (BMI) helps estimate if your weight is healthy for your height.</div>
+    </header>
+
+    <section class="content">
+      <div class="row grid-2">
+        <div class="row">
+          <label for="units">Units</label>
+          <select id="units" aria-label="Choose units">
+            <option value="metric" selected>Metric (kg, cm)</option>
+            <option value="imperial">Imperial (lb, ft/in)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="age">Age (optional)</label>
+          <input id="age" type="number" inputmode="numeric" placeholder="e.g., 25" min="0" />
+        </div>
+      </div>
+
+      <!-- Metric inputs -->
+      <div id="metricFields" class="row grid-2">
+        <div class="row">
+          <label for="heightCm">Height (cm)</label>
+          <input id="heightCm" type="number" inputmode="decimal" placeholder="e.g., 170" min="0" step="0.1" />
+        </div>
+        <div class="row">
+          <label for="weightKg">Weight (kg)</label>
+          <input id="weightKg" type="number" inputmode="decimal" placeholder="e.g., 65" min="0" step="0.1" />
+        </div>
+      </div>
+
+      <!-- Imperial inputs -->
+      <div id="imperialFields" class="row grid-2" style="display:none">
+        <div class="row">
+          <label for="heightFt">Height (ft / in)</label>
+          <div class="row grid-2">
+            <input id="heightFt" type="number" inputmode="numeric" placeholder="ft" min="0" />
+            <input id="heightIn" type="number" inputmode="numeric" placeholder="in" min="0" />
+          </div>
+        </div>
+        <div class="row">
+          <label for="weightLb">Weight (lb)</label>
+          <input id="weightLb" type="number" inputmode="decimal" placeholder="e.g., 150" min="0" step="0.1" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="calcBtn" aria-label="Calculate BMI">Calculate</button>
+        <button class="btn-ghost" id="resetBtn" aria-label="Reset form">Reset</button>
+      </div>
+
+      <div class="result" aria-live="polite" aria-atomic="true">
+        <div>Result</div>
+        <div class="bmi" id="bmiValue">--</div>
+        <div><span class="category tag" id="bmiCategory">Enter your details to calculate</span></div>
+      </div>
+
+      <div class="grid-cards">
+        <div class="mini">
+          <h4>How BMI is calculated</h4>
+          <p id="formulaText">BMI = weight (kg) / [height (m)]²</p>
+        </div>
+        <div class="mini">
+          <h4>Categories</h4>
+          <p class="note">
+            Underweight &lt; 18.5 · Normal 18.5–24.9 · Overweight 25–29.9 · Obesity ≥ 30
+          </p>
+        </div>
+      </div>
+
+      <p class="note">Note: BMI is a simple screening tool. It does not directly assess body fat or health. Please consult a professional for medical advice.</p>
+    </section>
+  </main>
+
+  <script>
+    const unitsEl = document.getElementById('units');
+    const metricFields = document.getElementById('metricFields');
+    const imperialFields = document.getElementById('imperialFields');
+    const formulaText = document.getElementById('formulaText');
+
+    const hCm = document.getElementById('heightCm');
+    const wKg = document.getElementById('weightKg');
+    const hFt = document.getElementById('heightFt');
+    const hIn = document.getElementById('heightIn');
+    const wLb = document.getElementById('weightLb');
+
+    const bmiValue = document.getElementById('bmiValue');
+    const bmiCategory = document.getElementById('bmiCategory');
+
+    const calcBtn = document.getElementById('calcBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function setCategory(bmi) {
+      let text = '';
+      let bg = 'rgba(255,255,255,0.08)';
+      let border = 'rgba(255,255,255,0.18)';
+
+      if (isNaN(bmi)) {
+        text = 'Enter your details to calculate';
+      } else if (bmi < 18.5) {
+        text = 'Underweight'; bg = 'rgba(59,130,246,0.15)';
+      } else if (bmi < 25) {
+        text = 'Normal'; bg = 'rgba(34,197,94,0.15)';
+      } else if (bmi < 30) {
+        text = 'Overweight'; bg = 'rgba(245,158,11,0.15)';
+      } else {
+        text = 'Obesity'; bg = 'rgba(239,68,68,0.15)';
+      }
+
+      bmiCategory.textContent = text;
+      bmiCategory.style.background = bg;
+      bmiCategory.style.borderColor = border;
+    }
+
+    function toMeters(ft, inch) {
+      const totalInches = (Number(ft) || 0) * 12 + (Number(inch) || 0);
+      return totalInches * 0.0254; // inches to meters
+    }
+
+    function toKg(lb) {
+      return (Number(lb) || 0) * 0.45359237; // lb to kg
+    }
+
+    function calcBMI() {
+      const unit = unitsEl.value;
+      let heightM = 0;
+      let weightKg = 0;
+
+      if (unit === 'metric') {
+        const cm = Number(hCm.value);
+        const kg = Number(wKg.value);
+        if (!cm || !kg || cm <= 0 || kg <= 0) return NaN;
+        heightM = cm / 100;
+        weightKg = kg;
+        formulaText.textContent = 'BMI = weight (kg) / [height (m)]²';
+      } else {
+        const ft = Number(hFt.value);
+        const inch = Number(hIn.value);
+        const lb = Number(wLb.value);
+        if ((!ft && !inch) || !lb || lb <= 0) return NaN;
+        heightM = toMeters(ft, inch);
+        weightKg = toKg(lb);
+        formulaText.textContent = 'BMI = weight (lb) × 703 / [height (in)]²';
+      }
+
+      if (heightM <= 0) return NaN;
+      const bmi = weightKg / (heightM * heightM);
+      return bmi;
+    }
+
+    function updateResult() {
+      const bmi = calcBMI();
+      if (isNaN(bmi)) {
+        bmiValue.textContent = '--';
+        setCategory(NaN);
+        return;
+      }
+      const rounded = Math.round(bmi * 10) / 10; // 1 decimal place
+      bmiValue.textContent = rounded.toFixed(1);
+      setCategory(rounded);
+    }
+
+    // Events
+    unitsEl.addEventListener('change', () => {
+      const metric = unitsEl.value === 'metric';
+      metricFields.style.display = metric ? 'grid' : 'none';
+      imperialFields.style.display = metric ? 'none' : 'grid';
+      // Clear fields when switching for clarity
+      hCm.value = wKg.value = hFt.value = hIn.value = wLb.value = '';
+      updateResult();
+    });
+
+    calcBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      updateResult();
+    });
+
+    resetBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('age').value = '';
+      hCm.value = '';
+      wKg.value = '';
+      hFt.value = '';
+      hIn.value = '';
+      wLb.value = '';
+      bmiValue.textContent = '--';
+      setCategory(NaN);
+    });
+
+    // Optional: live update as user types
+    [hCm, wKg, hFt, hIn, wLb].forEach(el => {
+      el.addEventListener('input', updateResult);
+    });
+  </script>
+</body>
+</html>
